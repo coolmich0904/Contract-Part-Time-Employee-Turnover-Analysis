@@ -4,8 +4,8 @@
 
 This project analyzes the turnover patterns of non-full-time employees (contract and part-time workers) to identify trends, high-risk departments, and provide actionable recommendations for improving retention rates.
 
-**Analysis Period:** 2020-2023  
-**Dataset Source:** [Kaggle - Synthetic Employee Records Dataset](https://www.kaggle.com/datasets/ravindrasinghrana/employeedataset)
+**Analysis Period:** 2018-2023  
+****Dataset Source:** [Kaggle - Employee/HR Dataset (All in One)](https://www.kaggle.com/datasets/ravindrasinghrana/employeedataset)
 
 ---
 
@@ -223,12 +223,11 @@ This project is for educational and portfolio purposes. The dataset used is a sy
 
 ## 🙏 Acknowledgments
 
-- Dataset: Kaggle - Synthetic Employee Records Dataset
+- Dataset: Kaggle - Employee/HR Dataset (All in One)
 - Analysis Tools: Python, Pandas, Jupyter
 - Presentation: HTML/CSS with JavaScript
 
 ---
 
 **Last Updated:** November 2025  
-**Status:** Complete Analysis#   C o n t r a c t - P a r t - T i m e - E m p l o y e e - T u r n o v e r - A n a l y s i s  
- 
+**Status:** Complete Analysis
