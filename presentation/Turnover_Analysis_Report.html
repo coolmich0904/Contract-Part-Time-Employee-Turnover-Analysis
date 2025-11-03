@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contract & Part-Time Employee Turnover Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .ppt-container {
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .slide {
+            width: 100%;
+            aspect-ratio: 16/9;
+            display: none;
+            padding: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .slide.white-bg {
+            background: white;
+            color: #333;
+        }
+        
+        .slide h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .slide h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .slide h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .slide p, .slide li {
+            font-size: 1em;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .slide ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .slide li:before {
+            content: "▸ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .slide.white-bg li:before {
+            color: #667eea;
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        
+        .date {
+            position: absolute;
+            bottom: 30px;
+            right: 60px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        
+        .metric {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 15px 30px;
+            border-radius: 10px;
+            margin-right: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .metric strong {
+            font-size: 1.6em;
+            display: block;
+            color: #ffd700;
+        }
+        
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .comparison-box {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 10px;
+            color: #333;
+        }
+        
+        .comparison-box h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .comparison-box p {
+            font-size: 0.95em;
+            color: #555;
+        }
+        
+        .chart-placeholder {
+            background: rgba(255,255,255,0.1);
+            height: 200px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9em;
+            margin-top: 15px;
+            border: 2px dashed rgba(255,255,255,0.3);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: #f9f9f9;
+            border-top: 1px solid #ddd;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #764ba2;
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .slide-counter {
+            font-size: 0.95em;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .highlight {
+            background: rgba(255,215,0,0.3);
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        .white-bg .highlight {
+            background: rgba(102,126,234,0.2);
+            color: #667eea;
+        }
+        
+        .key-point {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-left: 4px solid #ffd700;
+            margin: 12px 0;
+            border-radius: 5px;
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+        
+        .white-bg .key-point {
+            background: #f0f4ff;
+            border-left-color: #667eea;
+        }
+        
+        .slide.white-bg ul {
+            margin-top: 15px !important;
+            margin-bottom: 15px !important;
+        }
+        
+        .slide.white-bg li {
+            margin-bottom: 6px !important;
+        }
+        
+        .slide.white-bg p {
+            margin-bottom: 8px !important;
+        }
+        
+        .comparison {
+            gap: 15px !important;
+            margin-top: 15px !important;
+        }
+        
+        .comparison-box {
+            padding: 20px !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="ppt-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <h1>Contract & Part-Time Employee Turnover Analysis</h1>
+            <p class="subtitle">Understanding Non-Full-Time Employee Attrition Trends</p>
+            <div style="margin-top: 60px;">
+                <p style="font-size: 1.4em;">Anything Company</p>
+                <p style="font-size: 1.2em; opacity: 0.9;">Analysis Period: 2020-2023</p>
+            </div>
+            <div class="date">November 2024</div>
+        </div>
+
+        <!-- Slide 2: Executive Summary -->
+        <div class="slide white-bg">
+            <h2>Executive Summary</h2>
+            <div style="margin-top: 40px;">
+                <div class="metric" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <strong>12.23%</strong>
+                    Overall Turnover Rate
+                </div>
+                <div class="metric" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                    <strong>3x</strong>
+                    Increase (2021-2023)
+                </div>
+            </div>
+            <div class="key-point">
+                <strong>Key Finding:</strong> Non-full-time employee turnover has increased dramatically from 0.75% in 2020 to 9.30% in 2023, indicating a critical retention issue that requires immediate attention.
+            </div>
+        </div>
+
+        <!-- Slide 3: Turnover Trend -->
+        <div class="slide white-bg">
+            <h2>Turnover Rate Trend (2020-2023)</h2>
+            <div style="margin-top: 40px;">
+                <p><strong>Year-over-Year Turnover Rates:</strong></p>
+                <ul style="margin-top: 30px; margin-left: 30px;">
+                    <li>2020: 0.75% (Baseline)</li>
+                    <li>2021: 1.78% (+137%)</li>
+                    <li>2022: 4.16% (+134%)</li>
+                    <li>2023: 9.30% (+124%)</li>
+                </ul>
+                <div class="key-point" style="margin-top: 40px;">
+                    <strong>⚠️ Critical Alert:</strong> Turnover has increased <span class="highlight">12x over 3 years</span>, with the steepest increase occurring in 2022-2023.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Department Analysis -->
+        <div class="slide white-bg">
+            <h2>Department Comparison: High vs Low Turnover</h2>
+            <div class="comparison">
+                <div class="comparison-box" style="border-top: 4px solid #f5576c;">
+                    <h3>🔴 HIGH TURNOVER</h3>
+                    <p><strong>TNS:</strong> 5.79%</p>
+                    <p><strong>MSC:</strong> 4.38%</p>
+                    <p><strong>CCDR:</strong> 3.62%</p>
+                    <p style="margin-top: 20px; font-size: 0.95em; color: #666;">Combined avg: <strong>4.59%</strong></p>
+                </div>
+                <div class="comparison-box" style="border-top: 4px solid #667eea;">
+                    <h3>🟢 LOW TURNOVER</h3>
+                    <p><strong>SVG:</strong> 2.05%</p>
+                    <p><strong>BPC:</strong> 2.19%</p>
+                    <p><strong>Others:</strong> 2.4-2.8%</p>
+                    <p style="margin-top: 20px; font-size: 0.95em; color: #666;">Combined avg: <strong>2.21%</strong></p>
+                </div>
+            </div>
+            <div class="key-point" style="margin-top: 30px;">
+                <strong>Finding:</strong> TNS, MSC, and CCDR departments show turnover rates <span class="highlight">2x higher</span> than other departments.
+            </div>
+        </div>
+
+        <!-- Slide 5: Job Title Analysis -->
+        <div class="slide white-bg">
+            <h2>Production Technician Turnover (2023)</h2>
+            <div style="margin-top: 40px;">
+                <p><strong>2023 Analysis - High Turnover Departments (TNS, MSC, CCDR):</strong></p>
+                <ul style="margin-top: 20px; margin-left: 30px;">
+                    <li>Production Technician I: 20.0% turnover</li>
+                    <li>Production Technician II: 37.5% turnover</li>
+                </ul>
+                <p style="margin-top: 40px;"><strong>2023 Analysis - Low Turnover Departments (SVG, BPC):</strong></p>
+                <ul style="margin-top: 20px; margin-left: 30px;">
+                    <li>Production Technician I: 6.7% turnover</li>
+                    <li>Production Technician II: 0% turnover</li>
+                </ul>
+                <div class="key-point" style="margin-top: 30px;">
+                    <strong>Critical Issue:</strong> Production Technician II in high-turnover departments shows <span class="highlight">37.5% turnover</span> - this is the highest risk group.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Performance Analysis -->
+        <div class="slide white-bg">
+            <h2>Performance Score Analysis</h2>
+            <div style="margin-top: 40px;">
+                <p><strong>Terminated Production Technicians - Performance Scores:</strong></p>
+                <div class="comparison">
+                    <div class="comparison-box">
+                        <h3>CCDR</h3>
+                        <p>Exceeds: 2 (9%)</p>
+                        <p>Fully Meets: 14 (64%)</p>
+                        <p>Needs Improvement: 1 (5%)</p>
+                        <p>PIP: 2 (9%)</p>
+                    </div>
+                    <div class="comparison-box">
+                        <h3>TNS</h3>
+                        <p>Exceeds: 1 (3%)</p>
+                        <p>Fully Meets: 18 (54%)</p>
+                        <p>Needs Improvement: 1 (3%)</p>
+                        <p>PIP: 2 (6%)</p>
+                    </div>
+                </div>
+                <div class="key-point" style="margin-top: 30px;">
+                    <strong>Important Finding:</strong> Most terminated employees had <span class="highlight">"Fully Meets" performance scores</span>. This suggests performance is NOT the primary reason for turnover.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Root Cause Analysis -->
+        <div class="slide white-bg">
+            <h2>Root Cause Analysis - Findings</h2>
+            <div style="margin-top: 40px;">
+                <p><strong>Data-Driven Findings:</strong></p>
+                <ul style="margin-top: 20px; margin-left: 30px;">
+                    <li>✅ Training participation: 100% of terminated employees received training</li>
+                    <li>✅ Performance ratings: Majority rated as "Fully Meets" or "Exceeds"</li>
+                    <li>✅ Tenure: Similar across high and low turnover departments (avg 0.95 years)</li>
+                </ul>
+                <p style="margin-top: 40px;"><strong>What This Means:</strong></p>
+                <ul style="margin-top: 20px; margin-left: 30px;">
+                    <li>❌ Training adequacy is NOT the issue</li>
+                    <li>❌ Employee competency is NOT the issue</li>
+                    <li>❓ Root causes appear to be <span class="highlight">environmental or cultural</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 8: Limitations -->
+        <div class="slide white-bg">
+            <h2>Data Limitations & Next Steps</h2>
+            <div style="margin-top: 40px;">
+                <p><strong>Current Analysis Limitations:</strong></p>
+                <ul style="margin-top: 20px; margin-left: 30px;">
+                    <li>Termination descriptions lack meaningful detail</li>
+                    <li>No qualitative feedback from departed employees</li>
+                    <li>Limited insight into departmental management practices</li>
+                    <li>No data on workplace environment or team dynamics</li>
+                </ul>
+                <p style="margin-top: 40px;"><strong>Required Additional Research:</strong></p>
+                <ul style="margin-top: 20px; margin-left: 30px;">
+                    <li>Exit interviews with TNS, MSC, CCDR department employees</li>
+                    <li>Survey current employees in high-turnover departments</li>
+                    <li>Assess management leadership effectiveness</li>
+                    <li>Evaluate departmental culture and communication</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 9: Recommendations -->
+        <div class="slide">
+            <h2 style="margin-bottom: 40px;">Strategic Recommendations</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 25px;">
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h3 style="margin-bottom: 12px; font-size: 1.2em;">🔴 Immediate Actions</h3>
+                    <ul style="list-style: none; margin-top: 12px; font-size: 0.95em;">
+                        <li style="margin-bottom: 8px;">• Conduct HR interviews</li>
+                        <li style="margin-bottom: 8px;">• Review management practices</li>
+                        <li style="margin-bottom: 8px;">• Assess team dynamics</li>
+                    </ul>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h3 style="margin-bottom: 12px; font-size: 1.2em;">🟢 Medium-term Initiatives</h3>
+                    <ul style="list-style: none; margin-top: 12px; font-size: 0.95em;">
+                        <li style="margin-bottom: 8px;">• Departmental culture program</li>
+                        <li style="margin-bottom: 8px;">• Management training</li>
+                        <li style="margin-bottom: 8px;">• Career development pathways</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="key-point" style="margin-top: 18px; padding: 12px; font-size: 0.95em;">
+                <strong>Priority:</strong> Address TNS, MSC, CCDR departments first.
+            </div>
+        </div>
+
+        <!-- Slide 10: Conclusion -->
+        <div class="slide">
+            <h2 style="margin-bottom: 40px;">Conclusion</h2>
+            <div style="font-size: 1.4em; line-height: 2; margin-top: 60px;">
+                <p style="margin-bottom: 30px;">Contract and part-time employees represent a critical retention challenge, with <span class="highlight" style="background: rgba(255,215,0,0.4);">turnover more than tripling over 3 years</span>.</p>
+                
+                <p style="margin-bottom: 30px;">The issue is <span class="highlight" style="background: rgba(255,215,0,0.4);">NOT performance or training related</span>, suggesting the root cause lies in departmental environment, management practices, or organizational culture.</p>
+                
+                <p>Immediate investigation and targeted interventions in TNS, MSC, and CCDR departments are essential to prevent further talent loss.</p>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button onclick="previousSlide()" id="prevBtn">← Previous</button>
+            <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">10</span></span>
+            <button onclick="nextSlide()" id="nextBtn">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = document.querySelectorAll('.slide').length;
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = currentSlide;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+        }
+
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>

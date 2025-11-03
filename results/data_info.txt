@@ -1,0 +1,137 @@
+DATASET INFORMATION
+===================
+
+Project: Contract & Part-Time Employee Turnover Analysis
+Source: Kaggle - Employee/HR Dataset (All in One)
+URL: https://www.kaggle.com/datasets/ravindrasinghrana/employeedataset
+
+DATASETS USED:
+==============
+
+1. employee_data.csv
+   - Total Records: 3,000 employees
+   - Data Period: 2018-2023
+   - Key Fields:
+     * EmpID (Employee ID)
+     * FirstName, LastName
+     * StartDate, ExitDate
+     * Title (Job Title)
+     * BusinessUnit (Department)
+     * EmployeeStatus (Active, Voluntarily Terminated, Terminated for Cause, etc.)
+     * EmployeeType (Full-Time, Contract, Part-Time)
+     * Performance Score
+     * Current Employee Rating
+     * Supervisor, Email
+     * Pay Zone, State, Gender, Marital Status
+     * DOB (Date of Birth)
+
+2. employee_engagement_survey_data.csv
+   - Total Records: 3,000
+   - Data Period: 2018-2023
+   - Key Fields:
+     * Employee ID
+     * Survey Date
+     * Engagement Score
+     * Satisfaction Score
+     * Work-Life Balance Score
+
+3. training_and_development_data.csv
+   - Total Records: Training sessions
+   - Data Period: 2018-2023
+   - Key Fields:
+     * Employee ID
+     * Training Date
+     * Training Program Name
+     * Training Type (Internal, External)
+     * Training Outcome (Completed, Passed, Failed, Incomplete)
+     * Location
+     * Trainer
+     * Training Duration (Days)
+     * Training Cost
+
+4. recruitment_data.csv
+   - Total Records: Recruitment records
+   - Data Period: 2018-2023
+   - Key Fields:
+     * Applicant ID
+     * Application Date
+     * First Name, Last Name
+     * Gender, Date of Birth
+     * Phone Number, Email, Address
+     * Education Level
+     * Years of Experience
+     * Desired Salary
+     * Job Title (Position applied for)
+     * Status (Submitted, Under Review, Rejected, Selected)
+
+ANALYSIS SCOPE:
+===============
+- Employee Type: Non-full-time employees ONLY (Contract + Part-Time)
+- Analysis Period: 2018-2023 (6 years of data)
+- Primary Focus: Turnover patterns, department comparison, job title analysis
+- Secondary Analysis: Performance scores, training participation
+
+TURNOVER CALCULATION:
+=====================
+- Definition: Employees hired and terminated in the SAME year
+- Reason: To avoid double-counting and ensure accurate cohort analysis
+- Example: 2022 cohort = employees hired in 2022 who left in 2022
+
+DATA QUALITY NOTES:
+===================
+✓ All 3,000 records were complete for main analysis
+✓ No missing values in critical fields (StartDate, ExitDate, EmployeeStatus)
+✓ Performance ratings properly distributed
+✓ Training participation data comprehensive
+
+✗ Termination descriptions were generic/synthetic (not meaningful)
+✗ No qualitative feedback from exit interviews
+✗ Limited departmental context data
+
+KEY STATISTICS:
+===============
+- Total Non-Full-Time Employees (2018-2023): 1,962
+- Contract Employees: 1,008
+- Part-Time Employees: 954
+- Overall Turnover Rate: 12.23%
+- Analysis Period with Growth: 2020-2023
+- High-Risk Departments: TNS, MSC, CCDR
+- Most Affected Job Title: Production Technician II
+
+DEPARTMENTS ANALYZED:
+====================
+- TNS (Turnover: 5.79%)
+- MSC (Turnover: 4.38%)
+- CCDR (Turnover: 3.62%)
+- SVG (Turnover: 2.05%)
+- BPC (Turnover: 2.19%)
+- And others: EW, PL, NEL, PYZ, WBL
+
+LIMITATIONS:
+============
+1. Synthetic Data: All data is simulated for learning purposes
+2. Termination Reasons: Lack meaningful detail in descriptions
+3. No Qualitative Data: Missing employee exit interview feedback
+4. No External Context: No information about market conditions, industry trends
+5. Performance Data: Limited insight into actual performance issues
+6. Training Data: No correlation analysis with employee outcomes
+
+NEXT STEPS FOR IMPROVEMENT:
+===========================
+1. Conduct actual exit interviews with terminated employees
+2. Gather employee satisfaction survey data
+3. Assess departmental management practices
+4. Evaluate workplace culture and team dynamics
+5. Analyze career development opportunities
+6. Review compensation and benefits competitiveness
+
+DATA USAGE:
+===========
+This dataset was downloaded from Kaggle and used for:
+- Educational purposes
+- Portfolio project demonstration
+- Data analysis practice
+- Business insight development
+
+For more information about the original dataset:
+Visit: https://www.kaggle.com/datasets/ravindrasinghrana/employeedataset
