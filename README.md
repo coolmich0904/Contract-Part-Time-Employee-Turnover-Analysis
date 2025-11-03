@@ -127,7 +127,7 @@ This analysis demonstrates:
 
 ## 📈 Technologies Used
 
-- **Python 3.x**
+- **Python 3.11**
 - **Pandas** - Data manipulation and analysis
 - **NumPy** - Numerical computations
 - **Matplotlib** - Data visualization
