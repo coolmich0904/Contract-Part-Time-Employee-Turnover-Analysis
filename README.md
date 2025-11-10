@@ -135,7 +135,7 @@ This analysis demonstrates:
 
 ---
 
-## 🚀 How to Use This Project
+## How to Use This Project
 
 ### View the Analysis
 1. Open the Jupyter notebooks in `notebooks/` folder
@@ -154,7 +154,7 @@ This analysis demonstrates:
 
 ---
 
-## 📋 Recommendations
+## Recommendations
 
 ### Immediate Actions
 1. **Conduct exit interviews** with terminated employees from TNS, MSC, CCDR departments
@@ -173,7 +173,7 @@ Focus immediate efforts on **TNS, MSC, and CCDR departments** - they represent t
 
 ---
 
-## 🔄 About This Project as a Portfolio Piece
+## About This Project as a Portfolio Piece
 
 ### What This Demonstrates
 
@@ -209,19 +209,13 @@ However, the following were conducted independently:
 
 ---
 
-## 📞 Contact & Questions
-
-For questions about this analysis or methodology, feel free to reach out.
-
----
-
 ## 📜 License
 
 This project is for educational and portfolio purposes. The dataset used is a synthetic dataset from Kaggle.
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Dataset: Kaggle - Employee/HR Dataset (All in One)
 - Analysis Tools: Python, Pandas, Jupyter
